@@ -49,7 +49,6 @@ psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f Loesung_Teil_1_Datenbanken_un
 Aus Sicherheitsgründen ist **kein Datenbankpasswort** im Repository hinterlegt. Setzen Sie den Connection String lokal über **.NET User Secrets** (empfohlen):
 
 ```powershell
-dotnet user-secrets init --project src/PersonenVerwaltung.Api
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=schleupen_personenverwaltung;Username=postgres;Password=DEIN_PASSWORT" --project src/PersonenVerwaltung.Api
 ```
 
@@ -89,7 +88,7 @@ Falls die API unter einer anderen URL läuft, kann diese über die Umgebungsvari
 - **Detail-Dialog (`PersonDetailDialog`) & Zusatzaufgabe**:
   - Anzeige der Personendaten, Anschriften und Telefonverbindungen.
   - Ändern von Vor- und Nachname inkl. automatischer Aktualisierung von `NameGross`.
-  - Hinzufügen und Entfernen von Anschriften und Telefonverbindungen direkt über die REST-API.
+  - Hinzufügen und Entfernen (mit Sicherheitsabfrage) von Anschriften und Telefonverbindungen direkt über die REST-API.
   - **Telefonnummer-Validierung**: Nummern müssen mit `'0'` oder `'+'` beginnen (wie in Teil 1). Ungültige Eingaben sowie ggf. bereits in der Datenbank vorhandene ungültige Telefonnummern werden **farblich (rot) hervorgehoben** und mit einer Validierungsmeldung versehen.
 
 ---
@@ -114,6 +113,6 @@ Falls die API unter einer anderen URL läuft, kann diese über die Umgebungsvari
 dotnet test PersonenVerwaltung.sln
 ```
 
-Enthält **30 xUnit-Tests**:
+Die Tests laufen eigenständig mit EF Core InMemory (**ohne laufende PostgreSQL-Instanz**) und enthalten **30 xUnit-Tests**:
 - **Unit-Tests**: `TelefonnummerValidatorTests`, `PersonTests`, `PersonServiceTests`
 - **API-Integrationstests**: `PersonenApiIntegrationTests` via `WebApplicationFactory<Program>`
