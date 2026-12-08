@@ -1,6 +1,41 @@
-@PersonenVerwaltung.Api_HostAddress = http://localhost:5035
+@BaseUrl = http://localhost:5035
 
-GET {{PersonenVerwaltung.Api_HostAddress}}/weatherforecast/
+### Alle Personen laden
+GET {{BaseUrl}}/api/personen
 Accept: application/json
 
-###
+### Personen nach Namen suchen
+GET {{BaseUrl}}/api/personen?name=muster
+Accept: application/json
+
+### Person-Details inkl. Anschriften & Telefonverbindungen laden
+GET {{BaseUrl}}/api/personen/1
+Accept: application/json
+
+### Namen einer Person ändern
+PUT {{BaseUrl}}/api/personen/1/name
+Content-Type: application/json
+
+{
+  "vorname": "Max",
+  "name": "Mustermann"
+}
+
+### Anschrift hinzufügen
+POST {{BaseUrl}}/api/personen/1/anschriften
+Content-Type: application/json
+
+{
+  "postleitzahl": "01067",
+  "ort": "Dresden",
+  "strasse": "Altmarkt",
+  "hausnummer": "1"
+}
+
+### Telefonverbindung hinzufügen
+POST {{BaseUrl}}/api/personen/1/telefonverbindungen
+Content-Type: application/json
+
+{
+  "nummer": "+49 351 999000"
+}
