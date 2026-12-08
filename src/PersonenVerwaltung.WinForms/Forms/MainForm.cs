@@ -158,7 +158,7 @@ public sealed class MainForm : Form
     {
         try
         {
-            UseWaitCursor = true;
+            Cursor = Cursors.WaitCursor;
             _btnLaden.Enabled = false;
             _statusLabel.Text = "Lade Personendaten ...";
 
@@ -193,7 +193,8 @@ public sealed class MainForm : Form
         finally
         {
             _btnLaden.Enabled = true;
-            UseWaitCursor = false;
+            Cursor = Cursors.Default;
+            Cursor.Current = Cursors.Default;
         }
     }
 

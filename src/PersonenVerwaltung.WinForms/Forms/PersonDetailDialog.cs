@@ -568,7 +568,7 @@ public sealed class PersonDetailDialog : Form
     {
         try
         {
-            UseWaitCursor = true;
+            Cursor = Cursors.WaitCursor;
             Enabled = false;
             await action();
         }
@@ -588,7 +588,8 @@ public sealed class PersonDetailDialog : Form
         finally
         {
             Enabled = true;
-            UseWaitCursor = false;
+            Cursor = Cursors.Default;
+            Cursor.Current = Cursors.Default;
             UpdateActionButtons();
         }
     }
