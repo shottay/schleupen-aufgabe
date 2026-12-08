@@ -180,6 +180,16 @@ public sealed class MainForm : Form
             _statusLabel.Text = "Fehler beim Laden.";
             MessageBox.Show(this, ex.Message, "Fehler vom Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+        catch (TaskCanceledException)
+        {
+            _statusLabel.Text = "Zeitüberschreitung bei der Anfrage.";
+            MessageBox.Show(
+                this,
+                "Der Webservice hat nicht rechtzeitig geantwortet (Zeitüberschreitung nach 15 Sekunden).\nBitte prüfen Sie die Verbindung und versuchen Sie es erneut.",
+                "Zeitüberschreitung",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+        }
         catch (HttpRequestException ex)
         {
             _statusLabel.Text = "Webservice nicht erreichbar.";
@@ -187,6 +197,16 @@ public sealed class MainForm : Form
                 this,
                 $"Die Verbindung zum Webservice ist fehlgeschlagen.\nBitte prüfen Sie, ob PersonenVerwaltung.Api gestartet ist.\n\nDetails: {ex.Message}",
                 "Verbindungsfehler",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+        }
+        catch (Exception ex)
+        {
+            _statusLabel.Text = "Unerwarteter Fehler.";
+            MessageBox.Show(
+                this,
+                $"Ein unerwarteter Fehler ist aufgetreten.\n\nDetails: {ex.Message}",
+                "Fehler",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
         }

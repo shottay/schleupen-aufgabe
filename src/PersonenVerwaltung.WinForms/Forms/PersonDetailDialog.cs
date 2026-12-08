@@ -564,17 +564,29 @@ public sealed class PersonDetailDialog : Form
         });
     }
 
-    private async Task RunBusyAsync(Func<Task> action)
+    private async Task<bool> RunBusyAsync(Func<Task> action)
     {
         try
         {
             Cursor = Cursors.WaitCursor;
             Enabled = false;
             await action();
+            return true;
         }
         catch (ApiException ex)
         {
             MessageBox.Show(this, ex.Message, "Fehler vom Webservice", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+        catch (TaskCanceledException)
+        {
+            MessageBox.Show(
+                this,
+                "Der Webservice hat nicht rechtzeitig geantwortet (Zeitüberschreitung nach 15 Sekunden).\nBitte versuchen Sie es erneut.",
+                "Zeitüberschreitung",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+            return false;
         }
         catch (HttpRequestException ex)
         {
@@ -584,6 +596,17 @@ public sealed class PersonDetailDialog : Form
                 "Verbindungsfehler",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Error);
+            return false;
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                this,
+                $"Ein unerwarteter Fehler ist aufgetreten.\n\nDetails: {ex.Message}",
+                "Fehler",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Error);
+            return false;
         }
         finally
         {
