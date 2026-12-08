@@ -412,11 +412,16 @@ public sealed class PersonDetailDialog : Form
 
     private async Task LoadPersonDetailsAsync()
     {
-        await RunBusyAsync(async () =>
+        var loaded = await RunBusyAsync(async () =>
         {
             _currentPerson = await _apiClient.GetPersonDetailsAsync(_personId);
             BindPerson(_currentPerson);
         });
+
+        if (!loaded)
+        {
+            Close();
+        }
     }
 
     private void BindPerson(PersonDetailDto person)
@@ -510,6 +515,19 @@ public sealed class PersonDetailDialog : Form
             return;
         }
 
+        var confirmation = MessageBox.Show(
+            this,
+            $"Möchten Sie die Anschrift \"{anschrift.Strasse} {anschrift.Hausnummer}, {anschrift.Postleitzahl} {anschrift.Ort}\" wirklich entfernen?",
+            "Anschrift entfernen",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2);
+
+        if (confirmation != DialogResult.Yes)
+        {
+            return;
+        }
+
         await RunBusyAsync(async () =>
         {
             await _apiClient.RemoveAnschriftAsync(_personId, anschrift.AnschriftId);
@@ -550,6 +568,19 @@ public sealed class PersonDetailDialog : Form
     private async Task RemoveSelectedTelefonverbindungAsync()
     {
         if (_dgvTelefonverbindungen.CurrentRow?.DataBoundItem is not TelefonverbindungDto telefon)
+        {
+            return;
+        }
+
+        var confirmation = MessageBox.Show(
+            this,
+            $"Möchten Sie die Telefonnummer \"{telefon.Nummer}\" wirklich entfernen?",
+            "Telefonnummer entfernen",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,
+            MessageBoxDefaultButton.Button2);
+
+        if (confirmation != DialogResult.Yes)
         {
             return;
         }
