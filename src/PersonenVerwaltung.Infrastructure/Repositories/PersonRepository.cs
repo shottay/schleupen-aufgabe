@@ -44,6 +44,7 @@ public sealed class PersonRepository : IPersonRepository
         return _dbContext.Personen
             .Include(p => p.Anschriften)
             .Include(p => p.Telefonverbindungen)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(p => p.PersonId == personId, cancellationToken);
     }
 
